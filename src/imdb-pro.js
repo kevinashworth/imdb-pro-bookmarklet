@@ -7,7 +7,7 @@
   const bp = 400;
   const hr = window.location.href;
   const nh = new URL(hr);
-  let u = (nh.origin + nh.pathname);
+  let u = nh.origin + nh.pathname;
   // Now u is a clean version of URL, without query params, etc.
 
   // 1. If not on IMDb at all, go to desired IMDbPro home URL.
