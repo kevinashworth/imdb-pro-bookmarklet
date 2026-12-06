@@ -1,33 +1,33 @@
 {
   "name": "imdb-pro-bookmarklet",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "a bookmarklet to whisk you to the Pro version of the IMDb page of your favorite movie / actor / director / writer / grip",
-  "scripts": {
-    "test": "semistandard"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://kevinashworth@github.com/kevinashworth/imdb-pro-bookmarklet.git"
-  },
   "keywords": [
     "bookmarklets",
     "imdbpro"
   ],
-  "author": "Kevin Ashworth",
-  "license": "ISC",
+  "homepage": "https://github.com/kevinashworth/imdb-pro-bookmarklet#readme",
   "bugs": {
     "url": "https://github.com/kevinashworth/imdb-pro-bookmarklet/issues"
   },
-  "homepage": "https://github.com/kevinashworth/imdb-pro-bookmarklet#readme",
-  "devDependencies": {
-    "semistandard": "^17.0.0"
+  "license": "ISC",
+  "author": "Kevin Ashworth",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kevinashworth/imdb-pro-bookmarklet.git"
   },
-  "semistandard": {
-    "globals": [
-      "$"
-    ],
-    "ignore": [
-      "/tests/"
-    ]
+  "scripts": {
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "test": "npm run lint && npm run fmt:check"
+  },
+  "devDependencies": {
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
