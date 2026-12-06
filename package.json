@@ -1,6 +1,6 @@
 {
   "name": "imdb-pro-bookmarklet",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "a bookmarklet to whisk you to the Pro version of the IMDb page of your favorite movie / actor / director / writer / grip",
   "keywords": [
     "bookmarklets",
@@ -26,5 +26,8 @@
   "devDependencies": {
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
