@@ -19,9 +19,6 @@
     "url": "https://github.com/kevinashworth/imdb-pro-bookmarklet/issues"
   },
   "homepage": "https://github.com/kevinashworth/imdb-pro-bookmarklet#readme",
-  "devDependencies": {
-    "semistandard": "^17.0.0"
-  },
   "semistandard": {
     "globals": [
       "$"
@@ -29,5 +26,9 @@
     "ignore": [
       "/tests/"
     ]
+  },
+  "devDependencies": {
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0"
   }
 }
