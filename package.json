@@ -2,27 +2,26 @@
   "name": "imdb-pro-bookmarklet",
   "version": "2.0.2",
   "description": "a bookmarklet to whisk you to the Pro version of the IMDb page of your favorite movie / actor / director / writer / grip",
+  "keywords": [
+    "bookmarklets",
+    "imdbpro"
+  ],
+  "homepage": "https://github.com/kevinashworth/imdb-pro-bookmarklet#readme",
+  "bugs": {
+    "url": "https://github.com/kevinashworth/imdb-pro-bookmarklet/issues"
+  },
+  "license": "ISC",
+  "author": "Kevin Ashworth",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kevinashworth/imdb-pro-bookmarklet.git"
+  },
   "scripts": {
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "test": "npm run lint && npm run fmt:check"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://kevinashworth@github.com/kevinashworth/imdb-pro-bookmarklet.git"
-  },
-  "keywords": [
-    "bookmarklets",
-    "imdbpro"
-  ],
-  "author": "Kevin Ashworth",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/kevinashworth/imdb-pro-bookmarklet/issues"
-  },
-  "homepage": "https://github.com/kevinashworth/imdb-pro-bookmarklet#readme",
   },
   "devDependencies": {
     "oxfmt": "0.81.0",
