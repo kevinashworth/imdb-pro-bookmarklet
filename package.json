@@ -1,6 +1,6 @@
 {
   "name": "imdb-pro-bookmarklet",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "a bookmarklet to whisk you to the Pro version of the IMDb page of your favorite movie / actor / director / writer / grip",
   "keywords": [
     "bookmarklets",
@@ -17,15 +17,20 @@
     "url": "git+https://github.com/kevinashworth/imdb-pro-bookmarklet.git"
   },
   "scripts": {
+    "build": "node node_modules/make-bookmarklet/src/make-bookmarklet.js src/imdb-pro.js --no-clipboard > src/bookmarklet",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "test": "npm run lint && npm run fmt:check"
+    "test": "npm run lint && npm run fmt:check && npm run test:unit",
+    "test:unit": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
+    "make-bookmarklet": "github:kevinashworth/make-bookmarklet#semver:^2.1.5",
     "oxfmt": "0.81.0",
-    "oxlint": "1.96.0"
+    "oxlint": "1.96.0",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=22"

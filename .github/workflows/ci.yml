@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   check:
-    name: Lint & Format
+    name: Lint, Format & Test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -31,3 +31,6 @@ jobs:
 
       - name: Check formatting
         run: npm run fmt:check
+
+      - name: Unit tests
+        run: npm run test:unit
