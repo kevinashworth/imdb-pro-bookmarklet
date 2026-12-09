@@ -26,6 +26,7 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
+    "make-bookmarklet": "github:kevinashworth/make-bookmarklet#semver:^2.1.5",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "vitest": "5.1.2"
