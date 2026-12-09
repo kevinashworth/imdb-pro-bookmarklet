@@ -8,7 +8,7 @@
   const DESKTOP_PARAM = '?site_preference=normal';
 
   // Subpages to trim from the URL before switching sites.
-  const PRO_BAD_WORDS = ['boxoffice', 'details', 'filmmakers', 'images', 'videos'];
+  const PRO_BAD_WORDS = ['boxoffice', 'details', 'filmmakers', 'images', 'public', 'videos'];
   const TITLE_BAD_WORDS = ['combined', 'filmmakers', 'fullcredits', 'reference', 'releaseinfo'];
   const NAME_BAD_WORDS = ['bio', 'mediaindex'];
 

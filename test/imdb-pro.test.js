@@ -76,6 +76,16 @@ describe.each(targets)('%s', (_name, code) => {
       );
     });
 
+    it('trims the logged-out "public" name page', () => {
+      // When logged out, IMDbPro redirects name pages to .../public/
+      expect(go('https://pro.imdb.com/name/nm0000151/public/')).toBe(
+        'https://www.imdb.com/name/nm0000151/'
+      );
+      expect(go('https://pro.imdb.com/name/nm0000151/public?ref_=x')).toBe(
+        'https://www.imdb.com/name/nm0000151/'
+      );
+    });
+
     it('strips query string and hash', () => {
       expect(go('https://pro.imdb.com/title/tt0111161/?ref_=abc#top')).toBe(
         'https://www.imdb.com/title/tt0111161/'
