@@ -17,6 +17,7 @@
     "url": "git+https://github.com/kevinashworth/imdb-pro-bookmarklet.git"
   },
   "scripts": {
+    "build": "node node_modules/make-bookmarklet/src/make-bookmarklet.js src/imdb-pro.js --no-clipboard > src/bookmarklet",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",

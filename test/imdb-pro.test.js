@@ -2,7 +2,9 @@
 // They run against both the readable source and the installed bookmarklet.
 // Any intentional behavior change should update a test here first.
 
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
@@ -181,5 +183,23 @@ describe.each(targets)('%s', (_name, code) => {
         'http://www.imdb.com/title/tt0111161/'
       );
     });
+  });
+});
+
+describe('build', () => {
+  it('src/bookmarklet is up to date with src/imdb-pro.js (run `npm run build`)', () => {
+    const root = fileURLToPath(new URL('..', import.meta.url));
+    // Call the script directly; see README "Building" for why not the bin.
+    const built = execFileSync(
+      process.execPath,
+      [
+        'node_modules/make-bookmarklet/src/make-bookmarklet.js',
+        'src/imdb-pro.js',
+        '--no-clipboard'
+      ],
+      { cwd: root, encoding: 'utf8' }
+    );
+    expect(built.trim()).not.toBe('');
+    expect(readFileSync(new URL('../src/bookmarklet', import.meta.url), 'utf8')).toBe(built);
   });
 });
