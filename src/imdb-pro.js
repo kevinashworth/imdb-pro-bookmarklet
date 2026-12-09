@@ -3,7 +3,10 @@
 // Note: site_preference can only be used on Pro URLs.
 
 (function () {
-  const x = window.innerWidth || document.documentElement.clientWidth;
+  const x =
+    window.innerWidth ||
+    document.documentElement.clientWidth ||
+    document.getElementsByTagName('body')[0].clientWidth;
   const bp = 400;
   const hr = window.location.href;
   const nh = new URL(hr);

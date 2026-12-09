@@ -152,6 +152,21 @@ describe.each(targets)('%s', (_name, code) => {
       );
       expect(go('https://example.com/', { innerWidth: 0, clientWidth: WIDE })).toBe(HOME);
     });
+
+    it('falls back to body.clientWidth when the others are 0', () => {
+      expect(go('https://example.com/', { innerWidth: 0, clientWidth: 0, bodyWidth: WIDE })).toBe(
+        HOME
+      );
+      expect(go('https://example.com/', { innerWidth: 0, clientWidth: 0, bodyWidth: NARROW })).toBe(
+        HOME + NORMAL
+      );
+    });
+
+    it('treats all-zero widths as narrow', () => {
+      expect(go('https://example.com/', { innerWidth: 0, clientWidth: 0, bodyWidth: 0 })).toBe(
+        HOME + NORMAL
+      );
+    });
   });
 
   describe('quirks (current behavior, see behavior review)', () => {
@@ -166,18 +181,5 @@ describe.each(targets)('%s', (_name, code) => {
         'http://www.imdb.com/title/tt0111161/'
       );
     });
-  });
-});
-
-describe('known drift between source and bookmarklet', () => {
-  // The bookmarklet has a third width fallback (body.clientWidth) that the source lacks.
-  const opts = { href: 'https://example.com/', innerWidth: 0, clientWidth: 0, bodyWidth: WIDE };
-
-  it('source has no body.clientWidth fallback, so width 0 counts as narrow', () => {
-    expect(run(loadSource(), opts)).toBe(HOME + NORMAL);
-  });
-
-  it('bookmarklet falls back to body.clientWidth', () => {
-    expect(run(loadBookmarklet(), opts)).toBe(HOME);
   });
 });
