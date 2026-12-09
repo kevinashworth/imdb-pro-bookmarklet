@@ -17,7 +17,8 @@ npm install
 npm run lint        # oxlint
 npm run fmt         # format with oxfmt
 npm run fmt:check   # check formatting
-npm test            # currently runs lint and format check
+npm run test:unit   # unit tests (vitest)
+npm test            # lint, format check, and unit tests
 ```
 
 ## Making Bookmarklets
