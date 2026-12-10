@@ -50,14 +50,44 @@ describe.each(targets)('%s', (_name, code) => {
   });
 
   describe('2. on IMDbPro, goes to regular IMDb', () => {
-    it.each(['boxoffice', 'details', 'filmmakers', 'images', 'videos'])(
-      'trims the Pro-only subpage "%s"',
+    it.each(['boxoffice', 'details', 'filmmakers'])(
+      'trims the Pro-only title subpage "%s"',
       (word) => {
         expect(go(`https://pro.imdb.com/title/tt0111161/${word}/`)).toBe(
           'https://www.imdb.com/title/tt0111161/'
         );
       }
     );
+
+    it.each(['credits', 'contacts', 'connections', 'about', 'clients'])(
+      'trims the Pro-only name subpage "%s"',
+      (word) => {
+        expect(go(`https://pro.imdb.com/name/nm0005683/${word}/`)).toBe(
+          'https://www.imdb.com/name/nm0005683/'
+        );
+      }
+    );
+
+    it('keeps the name "news" subpage, which exists on www', () => {
+      expect(go('https://pro.imdb.com/name/nm0005683/news/')).toBe(
+        'https://www.imdb.com/name/nm0005683/news/'
+      );
+    });
+
+    it.each([
+      ['title/tt0111161', 'images', 'mediaindex'],
+      ['title/tt0111161', 'videos', 'videogallery'],
+      ['name/nm0005683', 'images', 'mediaindex'],
+      ['name/nm0005683', 'videos', 'videogallery']
+    ])('maps %s/%s to the www "%s" page', (page, proWord, wwwWord) => {
+      expect(go(`https://pro.imdb.com/${page}/${proWord}/`)).toBe(
+        `https://www.imdb.com/${page}/${wwwWord}/`
+      );
+      // Deeper paths (e.g. a single image) still land on the www gallery.
+      expect(go(`https://pro.imdb.com/${page}/${proWord}/rm123456/`)).toBe(
+        `https://www.imdb.com/${page}/${wwwWord}/`
+      );
+    });
 
     it('keeps a name page as-is', () => {
       expect(go('https://pro.imdb.com/name/nm0000151/')).toBe(
