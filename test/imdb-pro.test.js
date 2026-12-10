@@ -175,6 +175,9 @@ describe('build', () => {
       { cwd: root, encoding: 'utf8' }
     );
     expect(built.trim()).not.toBe('');
-    expect(readFileSync(new URL('../src/bookmarklet', import.meta.url), 'utf8')).toBe(built);
+    const committed = readFileSync(new URL('../src/bookmarklet', import.meta.url), 'utf8');
+    // The build strips the trailing newline so the file pastes cleanly into a bookmark.
+    expect(committed.endsWith('\n')).toBe(false);
+    expect(committed).toBe(built.replace(/\n/g, ''));
   });
 });
