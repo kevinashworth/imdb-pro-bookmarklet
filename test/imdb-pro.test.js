@@ -8,10 +8,8 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
-const WIDE = 1200;
 const NARROW = 375;
 const HOME = 'https://pro.imdb.com/name/nm2825198/';
-const NORMAL = '?site_preference=normal';
 
 function loadSource() {
   return readFileSync(new URL('../src/imdb-pro.js', import.meta.url), 'utf8');
@@ -23,15 +21,11 @@ function loadBookmarklet() {
 }
 
 // Run the script in a fake browser and return what it assigned to window.location.
-function run(code, { href, innerWidth = WIDE, clientWidth = 0, bodyWidth = 0 }) {
-  const body = { clientWidth: bodyWidth };
+function run(code, { href, innerWidth = 1200 }) {
   const context = {
     URL,
     window: { innerWidth, location: { href } },
-    document: {
-      documentElement: { clientWidth },
-      getElementsByTagName: (tag) => (tag === 'body' ? [body] : [])
-    }
+    document: { documentElement: { clientWidth: innerWidth } }
   };
   vm.runInNewContext(code, context);
   return context.window.location;
@@ -50,13 +44,8 @@ describe.each(targets)('%s', (_name, code) => {
       expect(go('https://example.com/some/page?q=1#x')).toBe(HOME);
     });
 
-    it('adds site_preference=normal when narrow', () => {
-      expect(go('https://example.com/', { innerWidth: NARROW })).toBe(HOME + NORMAL);
-    });
-
-    it('treats exactly 400px as wide', () => {
-      expect(go('https://example.com/', { innerWidth: 400 })).toBe(HOME);
-      expect(go('https://example.com/', { innerWidth: 399 })).toBe(HOME + NORMAL);
+    it('ignores window width (no site_preference)', () => {
+      expect(go('https://example.com/', { innerWidth: NARROW })).toBe(HOME);
     });
   });
 
@@ -92,7 +81,7 @@ describe.each(targets)('%s', (_name, code) => {
       );
     });
 
-    it('never adds site_preference, even when narrow', () => {
+    it('ignores window width (no site_preference)', () => {
       expect(go('https://pro.imdb.com/title/tt0111161/', { innerWidth: NARROW })).toBe(
         'https://www.imdb.com/title/tt0111161/'
       );
@@ -140,9 +129,9 @@ describe.each(targets)('%s', (_name, code) => {
       );
     });
 
-    it('adds site_preference=normal when narrow', () => {
+    it('ignores window width (no site_preference)', () => {
       expect(go('https://www.imdb.com/title/tt0111161/fullcredits', { innerWidth: NARROW })).toBe(
-        'https://pro.imdb.com/title/tt0111161/' + NORMAL
+        'https://pro.imdb.com/title/tt0111161/'
       );
     });
 
@@ -154,30 +143,6 @@ describe.each(targets)('%s', (_name, code) => {
 
     it('sends other IMDb pages to Pro unchanged', () => {
       expect(go('https://www.imdb.com/chart/top/')).toBe('https://pro.imdb.com/chart/top/');
-    });
-  });
-
-  describe('width detection', () => {
-    it('falls back to documentElement.clientWidth when innerWidth is 0', () => {
-      expect(go('https://example.com/', { innerWidth: 0, clientWidth: NARROW })).toBe(
-        HOME + NORMAL
-      );
-      expect(go('https://example.com/', { innerWidth: 0, clientWidth: WIDE })).toBe(HOME);
-    });
-
-    it('falls back to body.clientWidth when the others are 0', () => {
-      expect(go('https://example.com/', { innerWidth: 0, clientWidth: 0, bodyWidth: WIDE })).toBe(
-        HOME
-      );
-      expect(go('https://example.com/', { innerWidth: 0, clientWidth: 0, bodyWidth: NARROW })).toBe(
-        HOME + NORMAL
-      );
-    });
-
-    it('treats all-zero widths as narrow', () => {
-      expect(go('https://example.com/', { innerWidth: 0, clientWidth: 0, bodyWidth: 0 })).toBe(
-        HOME + NORMAL
-      );
     });
   });
 
