@@ -124,14 +124,16 @@ For each word: does Pro have its own version of the page? If so, keep it instead
 - **Try:** `https://www.imdb.com/name/nm0005683/bio`
 - **Observed:**
 
-### 3.8 ❓ Name: trim `mediaindex`
+### 3.8 ❓ `mediaindex`: trim, or map → `images` (reverse of 2.4)
 
-- **Try:** `https://www.imdb.com/name/nm0005683/mediaindex`
+- **Try:** `https://www.imdb.com/name/nm0005683/mediaindex` and `https://www.imdb.com/title/tt0997122/mediaindex`
+- **Now:** name pages trim to the Pro name page; title pages keep `/mediaindex/`, which may 404 on Pro.
+- **Question:** should both go to Pro `…/images/` instead?
 - **Observed:**
 
 ### 3.9 ❓ Name: other subpages kept
 
-- **Try:** `awards`, `otherworks` on a www name page. Which 404 on Pro?
+- **Try:** `awards`, `otherworks`, `videogallery` on a www name page. Which 404 on Pro?
 - **Observed:**
 
 ### 3.10 ❓ Other www pages go to Pro unchanged
