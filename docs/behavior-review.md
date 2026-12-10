@@ -33,45 +33,57 @@ Checks that each rule in `src/imdb-pro.js` still matches how IMDb and IMDbPro be
 
 For each word: does the Pro subpage exist, and does the same www URL 404? If www has the page, keep it instead of trimming.
 
-### 2.1 ❓ Trim `boxoffice`
+When signed in to IMDb, www may redirect title pages to `…/reference/`. That's IMDb's own account preference, not the bookmarklet.
+
+### 2.1 ✅ Trim `boxoffice`
 
 - **Try:** `https://pro.imdb.com/title/tt0997122/boxoffice`
-- **Observed:**
+- **Observed:** Dec 2026: lands on the www title page.
+- **Fix:** none.
 
-### 2.2 ❓ Trim `details`
+### 2.2 ✅ Trim `details`
 
 - **Try:** `https://pro.imdb.com/title/tt0997122/details`
-- **Observed:**
+- **Observed:** Dec 2026: lands on the www title page.
+- **Fix:** none.
 
-### 2.3 ❓ Trim `filmmakers`
+### 2.3 ✅ Trim `filmmakers`
 
 - **Try:** `https://pro.imdb.com/title/tt0997122/filmmakers`
-- **Observed:**
+- **Observed:** Dec 2026: lands on the www title page.
+- **Fix:** none.
 
-### 2.4 ❓ Trim `images`
+### 2.4 ✅ Map `images` → `mediaindex`
 
-- **Try:** `https://pro.imdb.com/title/tt0997122/images` (would www `/mediaindex/` be the better destination?)
-- **Observed:**
+- **Try:** `https://pro.imdb.com/title/tt0997122/images`
+- **Observed:** Dec 2026: lands on the www title page; www `/mediaindex/` is the better destination.
+- **Fix:** `…/images/…` → www `…/mediaindex/`, title and name pages.
 
 ### 2.5 ✅ Trim `public`
 
 - **Observed:** Dec 2026: when signed out, Pro redirects name pages (not title pages) to `…/name/nm…/public/`.
 - **Fix:** added to the Pro trim list in v3.0.0.
 
-### 2.6 ❓ Trim `videos`
+### 2.6 ✅ Map `videos` → `videogallery`
 
 - **Try:** `https://pro.imdb.com/title/tt0997122/videos`
-- **Observed:**
+- **Observed:** Dec 2026: lands on the www title page; www `/videogallery/` is the better destination.
+- **Fix:** `…/videos/…` → www `…/videogallery/`, title and name pages.
 
-### 2.7 ❓ New Pro-only subpages
+### 2.7 ✅ Other Pro name-page tabs
 
-- **Try:** the tabs on Pro title and name pages (e.g. contacts, news, clients). Which 404 on www?
-- **Observed:**
+- **Try:** each tab on `https://pro.imdb.com/name/nm0005683/`.
+- **Observed:** Dec 2026, www equivalents of the nine tabs:
+  - main page, `news`: exist on www.
+  - `images`, `videos`: see 2.4 and 2.6.
+  - `about`, `clients`, `connections`, `contacts`, `credits`: 404 on www.
+- **Fix:** trim `about`, `clients`, `connections`, `contacts`, `credits`; keep `news`.
 
-### 2.8 ❓ Other Pro pages go to www unchanged
+### 2.8 ✅ Other Pro pages go to www unchanged
 
-- **Try:** `https://pro.imdb.com/company/co0000001/`. Does www have it? If not, go to the www home page, or do nothing?
-- **Observed:**
+- **Try:** `https://pro.imdb.com/company/co0000001/`
+- **Observed:** Dec 2026: no www page, but www shows a relevant search page.
+- **Fix:** none.
 
 ## 3. IMDb → IMDbPro
 
